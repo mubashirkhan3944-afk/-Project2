@@ -1,22 +1,40 @@
-import React from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import React, { useEffect } from 'react'
+import { Route, Routes, useNavigate } from 'react-router-dom'
 import Register from './pages/Register'
 import Login from './pages/Login'
 import Home  from './pages/Home'
 import Create from './pages/Create'
+import Logout from './pages/Logout'
+import Profile from './pages/Profile'
+import Settings from './components/Settings'
 
 const App = () => {
+
+  const navigate=useNavigate();
+
+  useEffect(()=>{
+
+    const token = localStorage.getItem('token');
+
+    if (token === null || token === 'undefined') {
+      navigate('/login');
+    }
+
+  },[])
+
   return (
-    <BrowserRouter>
+
+
     <Routes>
       <Route path='/register' element={<Register/>}/>
       <Route path='/login' element={<Login/>}/>
-      <Route path='/logout'/>
+      <Route path='/logout' element={<Logout/>}/>
       <Route path='/' element={<Home/>}/>
       <Route path='/create-post' element={<Create/>}/>
-      <Route path='/profile'/>
+      <Route path='/profile' element={<Profile/>}/>
+      <Route path='/settings' element={<Settings/>}/>
     </Routes>
-    </BrowserRouter>
+  
   )
 }
 
