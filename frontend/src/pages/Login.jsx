@@ -3,7 +3,7 @@ import {Aperture} from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios'
-
+import { useCookies } from 'react-cookie'
 const Login = () => {
     
     const [email, setemail] = useState('');
@@ -15,9 +15,11 @@ const Login = () => {
     const formHandle=async (e)=>{
         e.preventDefault();
 
-        await axios.post('http://localhost:3000/api/auth/login',{email,password})
-        .then(()=>{
-            navigate('/');
+        await axios.post('http://localhost:3000/api/auth/login',{email,password},{withCredentials:true})
+        .then((response)=>{
+          const token=response.data.token;
+          localStorage.setItem('token',token);
+          navigate('/');
         })
         .catch((error)=>{
             console.log(error);

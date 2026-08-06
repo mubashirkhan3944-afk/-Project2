@@ -1,1 +1,5 @@
 @import "tailwindcss";
+
+.post::-webkit-scrollbar{
+    display: none;
+}
