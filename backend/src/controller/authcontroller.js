@@ -30,7 +30,7 @@ async function loginUser(req,res){
     }
     const corrpassword = await bcrypt.compare(password, user.password);
 
-    if (!corrpassword || username != user.username) {
+    if (!corrpassword) {
         return res.status(400).json({
             message: "Incorrect credentials"
         })

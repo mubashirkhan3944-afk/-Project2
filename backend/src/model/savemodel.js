@@ -6,9 +6,13 @@ const saveSchema = new mongoose.Schema({
         ref:'user',
         require:true
     },
-    post:{
+    postid:{
         type:mongoose.Schema.Types.ObjectId,
         ref:'post',
+        require:true
+    },
+    post:{
+        type:String,
         require:true
     }
 });

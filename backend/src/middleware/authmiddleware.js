@@ -26,6 +26,7 @@ async function checkLogin(req,res,next){
 
     const decoded = jwt.verify(token, process.env.JWT_KEY,);
 
+
     if(!decoded){
         return res.status(400).json({
             message:'Invalid token'
@@ -33,6 +34,7 @@ async function checkLogin(req,res,next){
     }
 
     const user = await userModel.findById(decoded.id);
+
 
     req.user=user;
     next();
