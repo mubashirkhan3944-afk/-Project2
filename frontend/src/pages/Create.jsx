@@ -9,6 +9,7 @@ const Create = () => {
 
     const [post, setpost] = useState(null);
     const [caption, setcaption] = useState('')
+    const [errormsg, seterrormsg] = useState('')
 
     const navigate=useNavigate();
     const token = localStorage.getItem('token');
@@ -24,6 +25,9 @@ const Create = () => {
         const response = await axios.post('http://localhost:3000/api/post/create-post',formdata,{withCredentials:true})
         .then(()=>{
             navigate('/')
+        })
+        .catch((error)=>{
+            seterrormsg(error.response.data.message);
         })
     }
 
@@ -49,6 +53,7 @@ const Create = () => {
                   <button className='text-6xl font-bold mt-60 bg-blue-100 p-8 rounded-4xl font-serif'>Upload</button>
               </div>
           </form>
+          <div className='absolute text-4xl text-red-500 flex justify-center w-screen mt-10'>{errormsg}</div>
           <Navbar/>
     </div>
   )

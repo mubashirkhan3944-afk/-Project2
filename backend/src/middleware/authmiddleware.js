@@ -9,7 +9,7 @@ async function checkUser(req,res,next){
 
     if(user){
         return res.status(400).json({
-            message:"User alread exists"
+            error:"User already exists"
         })
     }
     next();

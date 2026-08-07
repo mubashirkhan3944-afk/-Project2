@@ -2,6 +2,7 @@ const postModel=require('../model/postmodel');
 const {uploadfile}=require('../services/storageservice');
 const likeModel=require('../model/likemodel')
 const saveModel = require('../model/savemodel')
+const userModel = require('../model/usermodel')
 
 async function createPost(req,res){
 
@@ -151,7 +152,7 @@ async function getUser(req,res){
 
     try {
         const post = await postModel.find({ user:postid })
-        console.log(post)
+
         if (!post) {
             return res.status(400).json({
                 message: 'No such post'
@@ -168,6 +169,41 @@ async function getUser(req,res){
     }
 }
 
+async function getProfile(req,res){
+    const user = req.body.user.id;
+
+
+    try{
+
+        const posts = await postModel.find({user}); 
+        const profileuser = await userModel.findById(user);
+
+        return res.status(200).json({
+            posts,
+            profileuser
+        })
+
+    }catch(error){
+        return res.status(400).json(error);
+    }
+}
+
+async function deletePost(req,res){
+    const post = req.body.post._id;
+
+    try{
+
+        const delpost = await postModel.findByIdAndDelete(post);
+
+        res.status(200).json({
+            message:'post deleted successfully'
+        })
+
+    }catch(err){
+        return res.status(400).json(err);
+    }
+}
+
 
 module.exports={
     createPost,
@@ -177,4 +213,6 @@ module.exports={
     savePost,
     getSavePost,
     getLikePost,
+    getProfile,
+    deletePost,
 };

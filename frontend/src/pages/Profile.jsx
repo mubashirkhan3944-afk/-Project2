@@ -29,7 +29,7 @@ async function getSaved(){
     const response = await axios.get('http://localhost:3000/api/post/profile-save',{withCredentials:true})
     setposts([])
     setposts(response.data.save);
-    console.log(response.data.save)
+
 }
 
 async function getData() {

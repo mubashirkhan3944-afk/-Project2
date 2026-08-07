@@ -3,11 +3,12 @@ import {Aperture} from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios'
-import { useCookies } from 'react-cookie'
 const Login = () => {
     
     const [email, setemail] = useState('');
     const [password, setpassword] = useState('');
+    const [errormsg, seterrormsg] = useState('');
+    const [content, setcontent] = useState([])
 
     const navigate=useNavigate();
 
@@ -17,17 +18,22 @@ const Login = () => {
 
         await axios.post('http://localhost:3000/api/auth/login',{email,password},{withCredentials:true})
         .then((response)=>{
-          const token=response.data.token;
-          localStorage.setItem('token',token);
+
           navigate('/');
+          
         })
         .catch((error)=>{
-            console.log(error);
+            seterrormsg(error.response.data.message);
+          if (errormsg ==='Already logged in'){
+            console.log(errormsg)
+               setcontent(<div className='absolute text-4xl text-white  mt-20 right-10 bg-blue-500 p-10 rounded-3xl hover:text-gray-400' 
+               onClick={()=>{navigate('/')}}>Home!</div>)
+            }
         })
     }
 
   return (
-      <div className='w-screen h-screen bg-blue-950'>
+      <div className='w-screen h-screen bg-blue-950 relative'>
           <form className='absolute top-0 left-0 h-250 w-150 bg-blue-400 rounded-3xl translate-x-[38vw] translate-y-[12vh] flex flex-col'
           onSubmit={formHandle}>
               <div className='flex flex-col justify-center items-center gap-8 w-full '>
@@ -52,6 +58,8 @@ const Login = () => {
           onClick={()=>{
             navigate('/register');
           }}>Dont have an account?</div>
+          <div className='absolute text-4xl text-red-500 flex justify-center w-screen mt-10'>{errormsg}</div>
+          {content}
     </div>
   )
 }

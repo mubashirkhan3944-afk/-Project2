@@ -1,4 +1,4 @@
-import React from 'react'
+import React,{useEffect} from 'react'
 import {Aperture} from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom';
@@ -9,18 +9,41 @@ const Register = () => {
     const [username, setusername] = useState('');
     const [email, setemail] = useState('');
     const [password, setpassword] = useState('');
+    const [errormsg, seterrormsg] = useState('');
+    const [content, setcontent] = useState('')
 
     const navigate=useNavigate();
+
+
+  useEffect(() => {
+
+    const token = localStorage.getItem('token');
+
+    if (token != 'undefined' && token!=null && token != '') {
+      console.log(token)
+      setcontent(<div className='absolute text-4xl text-red-500 flex justify-center w-screen mt-10'
+        >Already Logged in! Click <button
+        className='hover:text-gray-500 underline text-white mx-5'
+        onClick={()=>{
+          navigate('/logout')
+        }}>LOGOUT</button> to logout</div>)
+    }
+
+  }, [])
+
 
     const formHandle=async(e)=>{
         e.preventDefault();
 
         await axios.post('http://localhost:3000/api/auth/register',{username,email,password})
         .then(()=>{
-            navigate('/login');
+
+          navigate('/login')
+          
         })
         .catch((error)=>{
-            console.log(error);
+            console.log(error.response.data.error);
+            seterrormsg(error.response.data.error)
         })
     }
 
@@ -54,6 +77,8 @@ const Register = () => {
               onClick={() => {
                   navigate('/login');
               }}>Already have an account?</div>
+      <div className='absolute text-4xl text-red-500 flex justify-center w-screen mt-10'>{errormsg}</div>
+      {content}
     </div>
   )
 }

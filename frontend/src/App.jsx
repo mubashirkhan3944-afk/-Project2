@@ -7,20 +7,12 @@ import Create from './pages/Create'
 import Logout from './pages/Logout'
 import Profile from './pages/Profile'
 import Settings from './components/Settings'
+import UserProfile from './pages/UserProfile'
+import DeletePost from './pages/DeletePost'
 
 const App = () => {
 
-  const navigate=useNavigate();
 
-  useEffect(()=>{
-
-    const token = localStorage.getItem('token');
-
-    if (token === null || token === 'undefined') {
-      navigate('/login');
-    }
-
-  },[])
 
   return (
 
@@ -33,6 +25,8 @@ const App = () => {
       <Route path='/create-post' element={<Create/>}/>
       <Route path='/profile' element={<Profile/>}/>
       <Route path='/settings' element={<Settings/>}/>
+      <Route path='/user-profile/:id' element={<UserProfile/>}/>
+      <Route path='/delete-post' element={<DeletePost/>}/>
     </Routes>
   
   )
