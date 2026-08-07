@@ -4,14 +4,16 @@ import { useEffect } from 'react'
 import axios from 'axios'
 import { useState } from 'react'
 import { Bookmark, CircleUser, Heart, HeartOff, MessageCircle } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
 
 const Home = () => {
 
     const [data, setdata] = useState([])
+    const navigate = useNavigate()
 
     useEffect(()=>{
 
-         axios.get('http://localhost:3000/api/post/get-posts',{withCredentials:true})
+         axios.get('http://localhost:3000/api/post/',{withCredentials:true})
         .then((Response)=>{
 
           setdata(Response.data.post);
@@ -71,26 +73,27 @@ const Home = () => {
               <img src={data.post} alt="post" className='object-cover w-full h-full' />
               <div className='absolute bottom-0 w-full bg-transparent h-200 flex flex-col justify-between'>
                 <div className='h-170 flex flex-col items-end gap-10 justify-end p-10'>
-                  <div className='flex flex-col items-center gap-2'>
-                    <Heart className='size-10 stroke-1' onClick={() => {
+                  <div className='flex flex-col items-center gap-2 font-bold hover:text-white'>
+                    <Heart className='size-10 stroke-2 ' onClick={() => {
                       setLikes(data)
                     }} />
                     <div>{data.likeCount ?? data.likesCount ?? data.likes ?? 0}</div>
                   </div>
-                  <div className='flex flex-col items-center gap-2'>
-                    <MessageCircle className='size-10 stroke-1'/>
-                    <div>5</div>
-                  </div>
-                  <div className='flex flex-col items-center gap-2'>
-                    <Bookmark className='size-10 stroke-1' onClick={() => {
+                  <div className='flex flex-col items-center gap-2 font-bold hover:text-white'>
+                    <Bookmark className='size-10 stroke-2 ' onClick={() => {
                       setSave(data)
                     }} />
                     <div>{data.saveCount ?? data.savesCount ?? data.save ?? 0}</div>
                   </div>
                 </div>
                 <div className='h-30 p-10 flex items-center gap-8'>
-                  <CircleUser className='size-20 stroke-1 stroke-white bg-black rounded-full '/>
-                  <div className='text-2xl font-semibold'>
+                  <CircleUser className='size-20 stroke-1 stroke-white bg-black rounded-full '
+                  onClick={()=>{
+                    navigate(`/user-profile/${data.user}`)
+                  }}>
+                    
+                  </CircleUser>
+                  <div className='text-3xl font-semibold text-white'>
                     <div>{data.caption}</div>
                   </div>
                 </div>

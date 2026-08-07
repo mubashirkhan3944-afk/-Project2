@@ -1,7 +1,7 @@
 import React from 'react'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRightCircle } from 'lucide-react'
 const Logout = () => {
 
     const navigate=useNavigate();
@@ -17,7 +17,7 @@ const Logout = () => {
   return (
     <div className='w-screen h-screen bg-blue-900 flex justify-center items-center flex-col gap-10 text-white text-4xl'>
       <div className='relative h-150 w-100 bg-blue-500 rounded-3xl p-10 text-3xl justify-center items-center text-white flex flex-col gap-15'>
-        <ArrowRight className='absolute top-8 right-8 stroke-2 size-10 hover:stroke-gray-500' onClick={() => {
+        <ArrowRightCircle className='absolute top-8 right-8 stroke-2 size-10 hover:stroke-gray-500' onClick={() => {
           navigate('/profile');
         }} />
         <div>Are you sure to logout!</div>
